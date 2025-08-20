@@ -1,0 +1,2881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galactic Psychedelic Geometry</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        /* Simple navbar */
+        .simple-nav {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .simple-nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        
+        .simple-nav a:hover {
+            opacity: 1;
+            text-shadow: 0 0 5px #00ffff;
+        }
+        
+        .simple-nav a:last-child {
+            margin-right: 0;
+        }
+        
+        #scene-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+        }
+        
+        .content {
+            height: 300vh;
+        }
+        
+        .text-box {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 0, 255, 0.5);
+            margin-top: 80vh;
+            max-width: 500px;
+            border-radius: 10px;
+            margin-left: 20px;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        
+        h1, h2 {
+            color: #ff00ff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        p {
+            color: #ccccff;
+        }
+        
+        ul {
+            color: #ccffcc;
+        }
+        
+        /* Quick Flight Button */
+        .quick-flight-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 12px 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: pulseGlow 2s infinite;
+        }
+        
+        /* Race Timer Display */
+        .race-timer {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ffff00;
+            border-radius: 15px;
+            padding: 15px 25px;
+            color: #ffff00;
+            font-family: 'Courier New', monospace;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 255, 0, 0.5);
+            backdrop-filter: blur(10px);
+            display: none;
+            min-width: 200px;
+        }
+        
+        .race-timer.active {
+            display: block;
+            animation: timerPulse 1s infinite;
+        }
+        
+        .race-timer .time {
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+        
+        .race-timer .label {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .race-timer .checkpoint {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        @keyframes timerPulse {
+            0%, 100% { 
+                box-shadow: 0 0 30px rgba(255, 255, 0, 0.5);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(255, 255, 0, 0.8);
+            }
+        }
+        
+        .quick-flight-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.8);
+        }
+        
+        .quick-flight-btn.active {
+            background: linear-gradient(45deg, #00ff00, #ffff00);
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.8);
+            animation: activePulse 1s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 30px rgba(255, 0, 255, 0.8);
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes activePulse {
+            0%, 100% { 
+                box-shadow: 0 0 25px rgba(0, 255, 0, 0.8);
+            }
+            50% { 
+                box-shadow: 0 0 35px rgba(255, 255, 0, 1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Simple Navigation -->
+    <nav class="simple-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="games.html">Games</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    
+    <div id="scene-container"></div>
+    
+    <!-- Race Timer Display -->
+    <div id="raceTimer" class="race-timer">
+        <div class="label">LAP TIME</div>
+        <div class="time" id="timerDisplay">00:00.00</div>
+        <div class="checkpoint" id="ringCounter">Ring 1/16</div>
+    </div>
+    
+    <!-- Quick Flight Access Button -->
+    <button id="quickFlightBtn" class="quick-flight-btn">
+        🚀 Quick Flight
+    </button>
+    
+    <div class="content">
+        <div class="text-box">
+            <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
+                <img src="conner.png" alt="Conner Pangia" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid #ff00ff; filter: hue-rotate(90deg) saturate(2);">
+                <div>
+                    <h1 style="margin: 0;">Geometric Cosmos</h1>
+                    <p style="margin: 5px 0; color: #00ffff; font-style: italic;">Created with Claude Code</p>
+                </div>
+            </div>
+            <p>Scroll down to enter the psychedelic dimension...</p>
+        </div>
+        
+        <div class="text-box">
+            <h2>Sacred Geometry</h2>
+            <p>The patterns of the universe reveal themselves. Click on elements to interact:</p>
+            <ul>
+                <li>Click the fractals to change their dimension</li>
+                <li>Click the central mandala to release energy waves</li>
+                <li>Click the geometric hieroglyphs to decode their vibrations</li>
+                <li>Click the massive floating vegetables to make them glow and spin!</li>
+            </ul>
+        </div>
+        
+        <div class="text-box">
+            <h2>🌌 Digital Art Exploration</h2>
+            <p>This interactive experience combines mathematics, sacred geometry, and psychedelic aesthetics to create a unique digital art piece.</p>
+            
+            <h3>🎨 Features:</h3>
+            <ul style="color: #ccffcc;">
+                <li><strong>Real-time 3D Rendering:</strong> Built with Three.js</li>
+                <li><strong>Sacred Geometry:</strong> Flower of Life, Metatron's Cube, Sri Yantra</li>
+                <li><strong>Fractal Mathematics:</strong> Sierpinski Tetrahedron, Menger Sponge, Julia Sets</li>
+                <li><strong>Interactive Elements:</strong> Click to transform patterns</li>
+                <li><strong>Scroll-based Animation:</strong> Journey deeper into the cosmos</li>
+                <li><strong>Particle Systems:</strong> Dynamic energy effects</li>
+            </ul>
+            
+            <h3>🧠 Inspiration:</h3>
+            <p style="color: #ffccff;">This piece reflects the natural patterns found in organic farming - from the golden ratio in plant growth to the fractal structures in soil networks. It's a digital meditation on the mathematical beauty underlying all natural systems.</p>
+        </div>
+        
+        <div class="text-box">
+            <h2>🎮 Enhanced Controls</h2>
+            <p>New interactive features:</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                <button id="colorMode" style="padding: 10px; background: rgba(255,0,255,0.3); border: 1px solid #ff00ff; color: white; border-radius: 5px; cursor: pointer;">🌈 Color Mode</button>
+                <button id="speedControl" style="padding: 10px; background: rgba(0,255,255,0.3); border: 1px solid #00ffff; color: white; border-radius: 5px; cursor: pointer;">⚡ Speed Control</button>
+                <button id="particleStorm" style="padding: 10px; background: rgba(255,255,0,0.3); border: 1px solid #ffff00; color: white; border-radius: 5px; cursor: pointer;">✨ Particle Storm</button>
+                <button id="resetScene" style="padding: 10px; background: rgba(255,0,0,0.3); border: 1px solid #ff0000; color: white; border-radius: 5px; cursor: pointer;">🔄 Reset Scene</button>
+                <button id="flightMode" style="padding: 10px; background: rgba(0,255,0,0.3); border: 1px solid #00ff00; color: white; border-radius: 5px; cursor: pointer;">🚀 Flight Mode</button>
+                <button id="autoMode" style="padding: 10px; background: rgba(128,0,128,0.3); border: 1px solid #8000ff; color: white; border-radius: 5px; cursor: pointer;">🎥 Auto Tour</button>
+                <button id="startRace" style="padding: 10px; background: rgba(255,165,0,0.3); border: 1px solid #ffa500; color: white; border-radius: 5px; cursor: pointer;">🏁 Start Race</button>
+                <button id="stopRace" style="padding: 10px; background: rgba(255,0,0,0.3); border: 1px solid #ff0000; color: white; border-radius: 5px; cursor: pointer;">⏹️ Stop Race</button>
+            </div>
+        </div>
+        
+        <div class="text-box">
+            <h2>🚀 Spacecraft Controls</h2>
+            <p>When in Flight Mode:</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px;">
+                <div><strong>W/S:</strong> Forward/Backward</div>
+                <div><strong>A/D:</strong> Strafe Left/Right</div>
+                <div><strong>Q/E:</strong> Up/Down</div>
+                <div><strong>↑/↓/←/→:</strong> Look Around</div>
+                <div><strong>Shift:</strong> Boost Speed</div>
+                <div><strong>X:</strong> Emergency Brake</div>
+                <div><strong>Space:</strong> Fire Energy Blast</div>
+            </div>
+            <p style="color: #ffcc99; font-style: italic; margin-top: 10px;">Navigate through the cosmic geometry and interact with sacred patterns!</p>
+        </div>
+        
+        <div class="text-box">
+            <h2>🏁 Cosmic Race Circuit</h2>
+            <p>Test your piloting skills on the ultimate circular space track!</p>
+            <ul style="color: #ccffcc;">
+                <li><strong>16 Checkpoint Rings:</strong> Perfect circle around the cosmic center</li>
+                <li><strong>Circular Track:</strong> Race around vegetables and sacred geometry</li>
+                <li><strong>Lap Times:</strong> Beat your personal best lap time</li>
+                <li><strong>Ring Orientation:</strong> Each ring faces the racing direction</li>
+                <li><strong>Victory Celebration:</strong> Fireworks across the entire track!</li>
+                <li><strong>Gentle Banking:</strong> Rings have subtle height variations</li>
+            </ul>
+            <p style="color: #ffff99; font-style: italic;">Enter flight mode, start the race, and complete a full lap around the cosmic circuit!</p>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.159.0/three.min.js"></script>
+    <script>
+        // Global variables
+        let scene, camera, renderer;
+        let objects = [];
+        let clickableObjects = [];
+        let geometricPatterns = [];
+        let mandalas = [];
+        let centralMandala;
+        let fractals = [];
+        let starField;
+        let animationTime = 0;
+        
+        // Initialize the scene
+        function init() {
+            // Create scene
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x000040, 0.0008);
+            
+            // Create camera
+            camera = new THREE.PerspectiveCamera(
+                75,
+                window.innerWidth / window.innerHeight,
+                0.1,
+                2000
+            );
+            camera.position.z = 50;
+            camera.position.y = 10;
+            
+            // Create renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000015);
+            document.getElementById('scene-container').appendChild(renderer.domElement);
+            
+            // Add lights
+            const ambientLight = new THREE.AmbientLight(0x222244, 0.5);
+            scene.add(ambientLight);
+            
+            const purpleLight = new THREE.PointLight(0xff00ff, 3, 200);
+            purpleLight.position.set(50, 50, 50);
+            scene.add(purpleLight);
+            
+            const cyanLight = new THREE.PointLight(0x00ffff, 3, 200);
+            cyanLight.position.set(-50, -30, 100);
+            scene.add(cyanLight);
+            
+            const yellowLight = new THREE.PointLight(0xffff00, 2, 200);
+            yellowLight.position.set(0, 100, 0);
+            scene.add(yellowLight);
+            
+            // Create space elements
+            createStarField();
+            createCentralMandala();
+            createGeometricPatterns();
+            createFractals();
+            createSacredGeometrySculptures();
+            createSpirals();
+            createDimensionalGateways();
+            createMassiveVegetables();
+            
+            // Create race course (with error handling)
+            try {
+                createRaceCourse();
+                console.log('Race course created successfully');
+            } catch (error) {
+                console.error('Failed to create race course:', error);
+                console.log('Continuing without race course...');
+            }
+            
+            // Add event listeners
+            window.addEventListener('resize', handleResize);
+            window.addEventListener('scroll', handleScroll);
+            window.addEventListener('click', handleClick);
+            
+            // Create spacecraft
+            createSpacecraft();
+            
+            // Start animation loop
+            animate();
+        }
+        
+        // Handle window resize
+        function handleResize() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            renderer.setSize(width, height);
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+        }
+        
+        // Handle scroll event
+        function handleScroll() {
+            // Update scene based on scroll is handled in the animate function
+        }
+        
+        // Handle click event for interactive objects
+        function handleClick(event) {
+            const mouse = new THREE.Vector2();
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            
+            const raycaster = new THREE.Raycaster();
+            raycaster.setFromCamera(mouse, camera);
+            
+            const intersects = raycaster.intersectObjects(clickableObjects, true);
+            
+            if (intersects.length > 0) {
+                const object = intersects[0].object;
+                handleObjectClick(object);
+            }
+        }
+        
+        // Create star field background
+        function createStarField() {
+            const starsGeometry = new THREE.BufferGeometry();
+            const starMaterial = new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 0.7,
+                transparent: true
+            });
+            
+            const starVertices = [];
+            for (let i = 0; i < 20000; i++) {
+                const x = (Math.random() - 0.5) * 2000;
+                const y = (Math.random() - 0.5) * 2000;
+                const z = (Math.random() - 0.5) * 2000;
+                starVertices.push(x, y, z);
+            }
+            
+            starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+            starField = new THREE.Points(starsGeometry, starMaterial);
+            scene.add(starField);
+        }
+        
+        // Create central mandala
+        function createCentralMandala() {
+            const mandalaGroup = new THREE.Group();
+            
+            // Create layers of the mandala
+            const layers = 5;
+            const colors = [0xff00ff, 0x00ffff, 0xffff00, 0xff3399, 0x33ff99];
+            
+            for (let i = 0; i < layers; i++) {
+                const geometry = new THREE.TorusKnotGeometry(
+                    20 - i * 2, // radius
+                    2 - i * 0.2, // tube
+                    128, // tubularSegments
+                    16, // radialSegments
+                    2 + i, // p
+                    3 + i // q
+                );
+                
+                const material = new THREE.MeshPhongMaterial({
+                    color: colors[i],
+                    emissive: colors[i],
+                    emissiveIntensity: 0.3,
+                    transparent: true,
+                    opacity: 0.7,
+                    wireframe: true
+                });
+                
+                const layer = new THREE.Mesh(geometry, material);
+                mandalaGroup.add(layer);
+            }
+            
+            // Add central sphere
+            const sphereGeometry = new THREE.IcosahedronGeometry(5, 3);
+            const sphereMaterial = new THREE.MeshPhongMaterial({
+                color: 0xffffff,
+                emissive: 0xffffff,
+                emissiveIntensity: 0.2,
+                transparent: true,
+                opacity: 0.5,
+                wireframe: true
+            });
+            
+            const centralSphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+            mandalaGroup.add(centralSphere);
+            
+            mandalaGroup.userData = { type: 'centralMandala' };
+            scene.add(mandalaGroup);
+            centralMandala = mandalaGroup;
+            objects.push(mandalaGroup);
+            clickableObjects.push(mandalaGroup);
+            mandalas.push(mandalaGroup);
+        }
+        
+        // Create geometric patterns
+        function createGeometricPatterns() {
+            const patternCount = 12;
+            const radius = 120;
+            
+            for (let i = 0; i < patternCount; i++) {
+                const angle = (i / patternCount) * Math.PI * 2;
+                
+                // Calculate positions in a circle around the center
+                const x = Math.cos(angle) * radius;
+                const y = (Math.random() - 0.5) * 40;
+                const z = Math.sin(angle) * radius;
+                
+                const pattern = createGeometricPattern(i % 4);
+                pattern.position.set(x, y, z);
+                
+                // Make pattern face the center
+                pattern.lookAt(0, 0, 0);
+                
+                pattern.userData = { 
+                    type: 'geometricPattern',
+                    patternType: i % 4,
+                    activated: false
+                };
+                
+                scene.add(pattern);
+                geometricPatterns.push(pattern);
+                objects.push(pattern);
+                clickableObjects.push(pattern);
+            }
+        }
+        
+        // Create a single geometric pattern
+        function createGeometricPattern(type) {
+            const group = new THREE.Group();
+            let geometry, material;
+            
+            switch (type) {
+                case 0: // Flower of Life
+                    const circles = 7;
+                    const circleRadius = 2;
+                    
+                    for (let i = 0; i < circles; i++) {
+                        const angle = (i / circles) * Math.PI * 2;
+                        const x = Math.cos(angle) * circleRadius;
+                        const y = Math.sin(angle) * circleRadius;
+                        
+                        geometry = new THREE.TorusGeometry(1, 0.1, 16, 32);
+                        material = new THREE.MeshPhongMaterial({
+                            color: 0xff00ff,
+                            emissive: 0xff00ff,
+                            emissiveIntensity: 0.2,
+                            transparent: true,
+                            opacity: 0.7,
+                            wireframe: true
+                        });
+                        
+                        const circle = new THREE.Mesh(geometry, material);
+                        circle.position.set(x, y, 0);
+                        group.add(circle);
+                    }
+                    
+                    // Add center circle
+                    geometry = new THREE.TorusGeometry(1, 0.1, 16, 32);
+                    material = new THREE.MeshPhongMaterial({
+                        color: 0xffff00,
+                        emissive: 0xffff00,
+                        emissiveIntensity: 0.2,
+                        transparent: true,
+                        opacity: 0.7,
+                        wireframe: true
+                    });
+                    
+                    const centerCircle = new THREE.Mesh(geometry, material);
+                    group.add(centerCircle);
+                    break;
+                    
+                case 1: // Metatron's Cube
+                    // Create icosahedron
+                    geometry = new THREE.IcosahedronGeometry(3, 0);
+                    material = new THREE.MeshPhongMaterial({
+                        color: 0x00ffff,
+                        emissive: 0x00ffff,
+                        emissiveIntensity: 0.2,
+                        transparent: true,
+                        opacity: 0.7,
+                        wireframe: true
+                    });
+                    
+                    const icosahedron = new THREE.Mesh(geometry, material);
+                    group.add(icosahedron);
+                    
+                    // Add dodecahedron inside
+                    geometry = new THREE.DodecahedronGeometry(2, 0);
+                    material = new THREE.MeshPhongMaterial({
+                        color: 0xff3399,
+                        emissive: 0xff3399,
+                        emissiveIntensity: 0.2,
+                        transparent: true,
+                        opacity: 0.7,
+                        wireframe: true
+                    });
+                    
+                    const dodecahedron = new THREE.Mesh(geometry, material);
+                    group.add(dodecahedron);
+                    break;
+                    
+                case 2: // Sri Yantra
+                    // Create triangles
+                    for (let i = 0; i < 9; i++) {
+                        const size = 3 - i * 0.25;
+                        const yOffset = (i % 2) * 0.2;
+                        
+                        geometry = new THREE.ConeGeometry(size, 0.1, 3);
+                        material = new THREE.MeshPhongMaterial({
+                            color: i % 2 === 0 ? 0x33ff99 : 0xff3399,
+                            emissive: i % 2 === 0 ? 0x33ff99 : 0xff3399,
+                            emissiveIntensity: 0.2,
+                            transparent: true,
+                            opacity: 0.7,
+                            wireframe: true
+                        });
+                        
+                        const triangle = new THREE.Mesh(geometry, material);
+                        triangle.rotation.x = Math.PI / 2;
+                        triangle.position.y = yOffset;
+                        triangle.position.z = i * 0.05;
+                        
+                        if (i % 2 === 1) {
+                            triangle.rotation.z = Math.PI;
+                        }
+                        
+                        group.add(triangle);
+                    }
+                    
+                    // Add central dot
+                    geometry = new THREE.SphereGeometry(0.3, 16, 16);
+                    material = new THREE.MeshPhongMaterial({
+                        color: 0xffffff,
+                        emissive: 0xffffff,
+                        emissiveIntensity: 0.5
+                    });
+                    
+                    const dot = new THREE.Mesh(geometry, material);
+                    dot.position.z = 0.6;
+                    group.add(dot);
+                    break;
+                    
+                case 3: // Tesseract (4D Cube)
+                    // Create nested cubes
+                    for (let i = 0; i < 3; i++) {
+                        const size = 3 - i * 0.8;
+                        
+                        geometry = new THREE.BoxGeometry(size, size, size);
+                        material = new THREE.MeshPhongMaterial({
+                            color: 0xffff00,
+                            emissive: 0xffff00,
+                            emissiveIntensity: 0.2,
+                            transparent: true,
+                            opacity: 0.7,
+                            wireframe: true
+                        });
+                        
+                        const cube = new THREE.Mesh(geometry, material);
+                        cube.rotation.set(Math.PI / 4, Math.PI / 4, 0);
+                        group.add(cube);
+                    }
+                    
+                    // Connect the vertices with lines
+                    const lineGeometry = new THREE.BufferGeometry();
+                    const lineVertices = [];
+                    
+                    // Create connecting lines
+                    for (let i = 0; i < 8; i++) {
+                        const x = ((i & 1) * 2 - 1) * 1.5;
+                        const y = ((i & 2) ? 1 : -1) * 1.5;
+                        const z = ((i & 4) ? 1 : -1) * 1.5;
+                        
+                        const x2 = ((i & 1) * 2 - 1) * 0.8;
+                        const y2 = ((i & 2) ? 1 : -1) * 0.8;
+                        const z2 = ((i & 4) ? 1 : -1) * 0.8;
+                        
+                        lineVertices.push(x, y, z);
+                        lineVertices.push(x2, y2, z2);
+                    }
+                    
+                    lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(lineVertices, 3));
+                    
+                    const lineMaterial = new THREE.LineBasicMaterial({ 
+                        color: 0x00ffff,
+                        transparent: true,
+                        opacity: 0.7
+                    });
+                    
+                    const lines = new THREE.LineSegments(lineGeometry, lineMaterial);
+                    lines.rotation.set(Math.PI / 4, Math.PI / 4, 0);
+                    group.add(lines);
+                    break;
+            }
+            
+            return group;
+        }
+        
+        // Create fractals
+        function createFractals() {
+            // Create Sierpinski tetrahedron fractal
+            const sierpinski = createSierpinskiTetrahedron(3, 20);
+            sierpinski.position.set(40, 20, -60);
+            sierpinski.userData = { 
+                type: 'fractal',
+                fractalType: 'sierpinski',
+                iteration: 0
+            };
+            scene.add(sierpinski);
+            fractals.push(sierpinski);
+            objects.push(sierpinski);
+            clickableObjects.push(sierpinski);
+            
+            // Create Menger sponge fractal
+            const mengerSponge = createMengerSponge(2, 15);
+            mengerSponge.position.set(-40, -20, -60);
+            mengerSponge.userData = { 
+                type: 'fractal',
+                fractalType: 'menger',
+                iteration: 0
+            };
+            scene.add(mengerSponge);
+            fractals.push(mengerSponge);
+            objects.push(mengerSponge);
+            clickableObjects.push(mengerSponge);
+            
+            // Create Julia set fractal (approximation with spheres)
+            const juliaSet = createJuliaSetApproximation(20);
+            juliaSet.position.set(0, -40, -80);
+            juliaSet.userData = { 
+                type: 'fractal',
+                fractalType: 'julia',
+                iteration: 0
+            };
+            scene.add(juliaSet);
+            fractals.push(juliaSet);
+            objects.push(juliaSet);
+            clickableObjects.push(juliaSet);
+        }
+        
+        // Create Sierpinski Tetrahedron
+        function createSierpinskiTetrahedron(iterations, size) {
+            const fractal = new THREE.Group();
+            
+            function createTetrahedron(size) {
+                const geometry = new THREE.TetrahedronGeometry(size, 0);
+                const material = new THREE.MeshPhongMaterial({
+                    color: 0xff00ff,
+                    emissive: 0xff00ff,
+                    emissiveIntensity: 0.2,
+                    transparent: true,
+                    opacity: 0.7,
+                    wireframe: true
+                });
+                
+                return new THREE.Mesh(geometry, material);
+            }
+            
+            function subdivide(x, y, z, size, iteration) {
+                if (iteration === 0) {
+                    const tetra = createTetrahedron(size);
+                    tetra.position.set(x, y, z);
+                    fractal.add(tetra);
+                } else {
+                    const newSize = size / 2;
+                    const offset = newSize;
+                    
+                    // Bottom
+                    subdivide(x, y - offset, z, newSize, iteration - 1);
+                    
+                    // Left
+                    subdivide(x - offset, y + offset, z, newSize, iteration - 1);
+                    
+                    // Right
+                    subdivide(x + offset, y + offset, z, newSize, iteration - 1);
+                    
+                    // Back
+                    subdivide(x, y + offset, z + offset, newSize, iteration - 1);
+                }
+            }
+            
+            subdivide(0, 0, 0, size, iterations);
+            return fractal;
+        }
+        
+        // Create Menger Sponge
+        function createMengerSponge(iterations, size) {
+            const fractal = new THREE.Group();
+            
+            function createCube(x, y, z, size) {
+                const geometry = new THREE.BoxGeometry(size, size, size);
+                const material = new THREE.MeshPhongMaterial({
+                    color: 0x00ffff,
+                    emissive: 0x00ffff,
+                    emissiveIntensity: 0.2,
+                    transparent: true,
+                    opacity: 0.7,
+                    wireframe: true
+                });
+                
+                const cube = new THREE.Mesh(geometry, material);
+                cube.position.set(x, y, z);
+                return cube;
+            }
+            
+            function shouldCreateCube(x, y, z, size, iteration) {
+                if (iteration === 0) {
+                    return true;
+                }
+                
+                // Convert coordinates to equivalent indices in current iteration
+                const third = size / 3;
+                const xIdx = Math.floor((x + size / 2) / third);
+                const yIdx = Math.floor((y + size / 2) / third);
+                const zIdx = Math.floor((z + size / 2) / third);
+                
+                // Check if this is the center of any face or the core
+                const isCenterX = xIdx === 1;
+                const isCenterY = yIdx === 1;
+                const isCenterZ = zIdx === 1;
+                
+                // If it's the center of any face or the core, don't create a cube
+                if ((isCenterX && isCenterY) || 
+                    (isCenterX && isCenterZ) || 
+                    (isCenterY && isCenterZ)) {
+                    return false;
+                }
+                
+                // Recursively check smaller cubes
+                const newSize = size / 3;
+                const newX = x - size / 2 + (xIdx * newSize) + newSize / 2;
+                const newY = y - size / 2 + (yIdx * newSize) + newSize / 2;
+                const newZ = z - size / 2 + (zIdx * newSize) + newSize / 2;
+                
+                return shouldCreateCube(newX, newY, newZ, newSize, iteration - 1);
+            }
+            
+            function buildMengerSponge(x, y, z, size, iteration) {
+                if (iteration === 0) {
+                    const cube = createCube(x, y, z, size);
+                    fractal.add(cube);
+                    return;
+                }
+                
+                const newSize = size / 3;
+                
+                for (let i = 0; i < 3; i++) {
+                    for (let j = 0; j < 3; j++) {
+                        for (let k = 0; k < 3; k++) {
+                            const newX = x - size / 2 + (i * newSize) + newSize / 2;
+                            const newY = y - size / 2 + (j * newSize) + newSize / 2;
+                            const newZ = z - size / 2 + (k * newSize) + newSize / 2;
+                            
+                            if (shouldCreateCube(newX, newY, newZ, size, 1)) {
+                                buildMengerSponge(newX, newY, newZ, newSize, iteration - 1);
+                            }
+                        }
+                    }
+                }
+            }
+            
+            buildMengerSponge(0, 0, 0, size, iterations);
+            return fractal;
+        }
+        
+        // Create Julia Set Approximation
+        function createJuliaSetApproximation(size) {
+            const fractal = new THREE.Group();
+            
+            // We'll use a particle system to approximate a Julia set
+            const particleCount = 5000;
+            const particleGeometry = new THREE.BufferGeometry();
+            const particlePositions = [];
+            const particleColors = [];
+            
+            // Generate positions using a rough approximation of a Julia set pattern
+            for (let i = 0; i < particleCount; i++) {
+                let x, y, z;
+                let iteration = 0;
+                const maxIterations = 10;
+                
+                // Start with a random point on a circle
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                const radius = Math.random() * size;
+                
+                x = radius * Math.sin(phi) * Math.cos(theta);
+                y = radius * Math.sin(phi) * Math.sin(theta);
+                z = radius * Math.cos(phi);
+                
+                // Apply some fractal transformation
+                while (iteration < maxIterations && x*x + y*y + z*z < size*size*4) {
+                    // Perform complex squaring (approximated in 3D)
+                    const temp = x*x - y*y - z*z;
+                    y = 2*x*y;
+                    z = 2*x*z;
+                    x = temp;
+                    
+                    // Add complex constant
+                    x += 0.3;
+                    y += 0.5;
+                    
+                    iteration++;
+                }
+                
+                // Only keep points that didn't escape too quickly
+                if (iteration > 3) {
+                    particlePositions.push(x, y, z);
+                    
+                    // Color based on iteration
+                    const t = iteration / maxIterations;
+                    const r = 0.5 + 0.5 * Math.sin(t * Math.PI * 3);
+                    const g = 0.5 + 0.5 * Math.sin((t + 0.33) * Math.PI * 3);
+                    const b = 0.5 + 0.5 * Math.sin((t + 0.66) * Math.PI * 3);
+                    
+                    particleColors.push(r, g, b);
+                }
+            }
+            
+            particleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(particlePositions, 3));
+            particleGeometry.setAttribute('color', new THREE.Float32BufferAttribute(particleColors, 3));
+            
+            const particleMaterial = new THREE.PointsMaterial({
+                size: 0.2,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const particleSystem = new THREE.Points(particleGeometry, particleMaterial);
+            fractal.add(particleSystem);
+            
+            return fractal;
+        }
+        
+        // Create sacred geometry sculptures
+        function createSacredGeometrySculptures() {
+            // Create platonic solids
+            const platonicSolids = new THREE.Group();
+            
+            // Tetrahedron
+            const tetraGeometry = new THREE.TetrahedronGeometry(5, 0);
+            const tetraMaterial = new THREE.MeshPhongMaterial({
+                color: 0xff3399,
+                emissive: 0xff3399,
+                emissiveIntensity: 0.2,
+                transparent: true,
+                opacity: 0.7,
+                wireframe: true
+            });
+            
+            const tetrahedron = new THREE.Mesh(tetraGeometry, tetraMaterial);
+            tetrahedron.position.set(80, 30, 80);
+            scene.add(tetrahedron);
+            objects.push(tetrahedron);
+            
+            // Octahedron
+            const octaGeometry = new THREE.OctahedronGeometry(5, 0);
+            const octaMaterial = new THREE.MeshPhongMaterial({
+                color: 0x33ff99,
+                emissive: 0x33ff99,
+                emissiveIntensity: 0.2,
+                transparent: true,
+                opacity: 0.7,
+                wireframe: true
+            });
+            
+            const octahedron = new THREE.Mesh(octaGeometry, octaMaterial);
+            octahedron.position.set(-80, 30, 80);
+            scene.add(octahedron);
+            objects.push(octahedron);
+            
+            // Icosahedron
+            const icosaGeometry = new THREE.IcosahedronGeometry(5, 0);
+            const icosaMaterial = new THREE.MeshPhongMaterial({
+                color: 0xffff00,
+                emissive: 0xffff00,
+                emissiveIntensity: 0.2,
+                transparent: true,
+                opacity: 0.7,
+                wireframe: true
+            });
+            
+            const icosahedron = new THREE.Mesh(icosaGeometry, icosaMaterial);
+            icosahedron.position.set(-80, -30, 80);
+            scene.add(icosahedron);
+            objects.push(icosahedron);
+            
+            // Dodecahedron
+            const dodecaGeometry = new THREE.DodecahedronGeometry(5, 0);
+            const dodecaMaterial = new THREE.MeshPhongMaterial({
+                color: 0xff00ff,
+                emissive: 0xff00ff,
+                emissiveIntensity: 0.2,
+                transparent: true,
+                opacity: 0.7,
+                wireframe: true
+            });
+            
+            const dodecahedron = new THREE.Mesh(dodecaGeometry, dodecaMaterial);
+            dodecahedron.position.set(80, -30, 80);
+            scene.add(dodecahedron);
+            objects.push(dodecahedron);
+        }
+        
+        // Create spirals
+        function createSpirals() {
+            // Golden spiral
+            const goldenSpiralGroup = new THREE.Group();
+            const goldenRatio = (1 + Math.sqrt(5)) / 2;
+            const goldenSpiralPoints = [];
+            
+            for (let i = 0; i < 200; i++) {
+                const t = i * 0.05;
+                const radius = Math.pow(goldenRatio, t * 0.2);
+                const angle = t * Math.PI * 2;
+                
+                const x = radius * Math.cos(angle);
+                const y = radius * Math.sin(angle);
+                const z = t * 0.5;
+                
+                goldenSpiralPoints.push(new THREE.Vector3(x, y, z));
+            }
+            
+            const goldenSpiralGeometry = new THREE.BufferGeometry().setFromPoints(goldenSpiralPoints);
+            const goldenSpiralMaterial = new THREE.LineBasicMaterial({
+                color: 0xffaa00,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const goldenSpiral = new THREE.Line(goldenSpiralGeometry, goldenSpiralMaterial);
+            goldenSpiralGroup.add(goldenSpiral);
+            
+            // Add spheres along the spiral for emphasis
+            for (let i = 0; i < goldenSpiralPoints.length; i += 10) {
+                const sphereGeometry = new THREE.SphereGeometry(0.2, 8, 8);
+                const sphereMaterial = new THREE.MeshPhongMaterial({
+                    color: 0xffaa00,
+                    emissive: 0xffaa00,
+                    emissiveIntensity: 0.5
+                });
+                
+                const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+                sphere.position.copy(goldenSpiralPoints[i]);
+                goldenSpiralGroup.add(sphere);
+            }
+            
+            goldenSpiralGroup.position.set(60, -40, 40);
+            goldenSpiralGroup.rotation.x = Math.PI / 4;
+            scene.add(goldenSpiralGroup);
+            objects.push(goldenSpiralGroup);
+            
+            // Double helix DNA spiral
+            const helixGroup = new THREE.Group();
+            const helixPoints1 = [];
+            const helixPoints2 = [];
+            
+            for (let i = 0; i < 100; i++) {
+                const t = i * 0.2;
+                const radius = 3;
+                
+                const x1 = radius * Math.cos(t);
+                const y1 = t * 0.5;
+                const z1 = radius * Math.sin(t);
+                
+                const x2 = radius * Math.cos(t + Math.PI);
+                const y2 = t * 0.5;
+                const z2 = radius * Math.sin(t + Math.PI);
+                
+                helixPoints1.push(new THREE.Vector3(x1, y1, z1));
+                helixPoints2.push(new THREE.Vector3(x2, y2, z2));
+                
+                // Add connecting bars between helixes
+                if (i % 5 === 0) {
+                    const connectionGeometry = new THREE.BufferGeometry().setFromPoints([
+                        new THREE.Vector3(x1, y1, z1),
+                        new THREE.Vector3(x2, y2, z2)
+                    ]);
+                    
+                    const connectionMaterial = new THREE.LineBasicMaterial({
+                        color: 0x00ffff,
+                        transparent: true,
+                        opacity: 0.7
+                    });
+                    
+                    const connection = new THREE.Line(connectionGeometry, connectionMaterial);
+                    helixGroup.add(connection);
+                }
+            }
+            
+            const helix1Geometry = new THREE.BufferGeometry().setFromPoints(helixPoints1);
+            const helix2Geometry = new THREE.BufferGeometry().setFromPoints(helixPoints2);
+            
+            const helix1Material = new THREE.LineBasicMaterial({
+                color: 0xff00ff,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const helix2Material = new THREE.LineBasicMaterial({
+                color: 0x00ffff,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const helix1 = new THREE.Line(helix1Geometry, helix1Material);
+            const helix2 = new THREE.Line(helix2Geometry, helix2Material);
+            
+            helixGroup.add(helix1);
+            helixGroup.add(helix2);
+            helixGroup.position.set(-60, -40, 40);
+            helixGroup.rotation.x = Math.PI / 4;
+            
+            scene.add(helixGroup);
+            objects.push(helixGroup);
+        }
+        
+        // Create spacecraft
+        function createSpacecraft() {
+            const spacecraftGroup = new THREE.Group();
+            
+            // Main body - sleek triangle shape
+            const bodyGeometry = new THREE.ConeGeometry(1, 4, 6);
+            const bodyMaterial = new THREE.MeshPhongMaterial({
+                color: 0x00ffff,
+                emissive: 0x003333,
+                emissiveIntensity: 0.3,
+                transparent: true,
+                opacity: 0.9
+            });
+            
+            const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+            body.rotation.x = Math.PI / 2;
+            spacecraftGroup.add(body);
+            
+            // Engine glow
+            const engineGeometry = new THREE.CylinderGeometry(0.3, 0.5, 1, 8);
+            const engineMaterial = new THREE.MeshPhongMaterial({
+                color: 0xff3300,
+                emissive: 0xff3300,
+                emissiveIntensity: 0.8,
+                transparent: true,
+                opacity: 0.7
+            });
+            
+            const engine = new THREE.Mesh(engineGeometry, engineMaterial);
+            engine.position.z = -2.5;
+            engine.rotation.x = Math.PI / 2;
+            spacecraftGroup.add(engine);
+            
+            // Wings
+            const wingGeometry = new THREE.BoxGeometry(4, 0.1, 1);
+            const wingMaterial = new THREE.MeshPhongMaterial({
+                color: 0x6600ff,
+                emissive: 0x330066,
+                emissiveIntensity: 0.2,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const wings = new THREE.Mesh(wingGeometry, wingMaterial);
+            wings.position.z = -0.5;
+            spacecraftGroup.add(wings);
+            
+            // Cockpit
+            const cockpitGeometry = new THREE.SphereGeometry(0.6, 16, 8);
+            const cockpitMaterial = new THREE.MeshPhongMaterial({
+                color: 0x004499,
+                emissive: 0x002244,
+                emissiveIntensity: 0.3,
+                transparent: true,
+                opacity: 0.6
+            });
+            
+            const cockpit = new THREE.Mesh(cockpitGeometry, cockpitMaterial);
+            cockpit.position.z = 0.5;
+            spacecraftGroup.add(cockpit);
+            
+            // Position spacecraft relative to camera
+            spacecraftGroup.position.set(0, -2, -5);
+            spacecraftGroup.visible = false; // Hidden by default
+            
+            spacecraft = spacecraftGroup;
+            scene.add(spacecraft);
+        }
+        
+        // Create massive floating vegetables
+        function createMassiveVegetables() {
+            const vegetableCount = 20;
+            const vegetables = [
+                { name: 'potato', color: 0xd2b48c, emissive: 0xdaa520 },
+                { name: 'potato', color: 0xf4a460, emissive: 0xcd853f },
+                { name: 'potato', color: 0xbdb76b, emissive: 0x9acd32 },
+                { name: 'potato', color: 0xd2b48c, emissive: 0xdaa520 },
+                { name: 'potato', color: 0xf4a460, emissive: 0xcd853f },
+                { name: 'carrot', color: 0xff6600, emissive: 0xff3300 },
+                { name: 'broccoli', color: 0x228b22, emissive: 0x006400 },
+                { name: 'pumpkin', color: 0xff8c00, emissive: 0xff4500 },
+                { name: 'corn', color: 0xffd700, emissive: 0xffa500 },
+                { name: 'cabbage', color: 0x90ee90, emissive: 0x32cd32 },
+                { name: 'tomato', color: 0xff6347, emissive: 0xff0000 },
+                { name: 'eggplant', color: 0x8a2be2, emissive: 0x4b0082 },
+                { name: 'pepper', color: 0xff1493, emissive: 0xdc143c },
+                { name: 'potato', color: 0xd2b48c, emissive: 0xdaa520 },
+                { name: 'potato', color: 0xf4a460, emissive: 0xcd853f }
+            ];
+            
+            for (let i = 0; i < vegetableCount; i++) {
+                const veggie = vegetables[i % vegetables.length];
+                const vegetable = createVegetable(veggie.name, veggie.color, veggie.emissive);
+                
+                // Position vegetables in a large sphere around the scene
+                const angle = (i / vegetableCount) * Math.PI * 2;
+                const elevation = (Math.random() - 0.5) * Math.PI;
+                const distance = 300 + Math.random() * 200;
+                
+                const x = Math.cos(angle) * Math.cos(elevation) * distance;
+                const y = Math.sin(elevation) * distance;
+                const z = Math.sin(angle) * Math.cos(elevation) * distance;
+                
+                vegetable.position.set(x, y, z);
+                
+                // Random rotation
+                vegetable.rotation.x = Math.random() * Math.PI * 2;
+                vegetable.rotation.y = Math.random() * Math.PI * 2;
+                vegetable.rotation.z = Math.random() * Math.PI * 2;
+                
+                // Add slow rotation animation
+                vegetable.userData = {
+                    type: 'vegetable',
+                    rotationSpeed: {
+                        x: (Math.random() - 0.5) * 0.01,
+                        y: (Math.random() - 0.5) * 0.01,
+                        z: (Math.random() - 0.5) * 0.01
+                    },
+                    bobSpeed: Math.random() * 0.02 + 0.01,
+                    bobOffset: Math.random() * Math.PI * 2,
+                    initialY: y
+                };
+                
+                scene.add(vegetable);
+                objects.push(vegetable);
+                clickableObjects.push(vegetable);
+            }
+        }
+        
+        // Create individual vegetable models
+        function createVegetable(type, color, emissiveColor) {
+            const vegetableGroup = new THREE.Group();
+            
+            switch (type) {
+                case 'carrot':
+                    // Main carrot body (cone)
+                    const carrotGeometry = new THREE.ConeGeometry(8, 25, 8);
+                    const carrotMaterial = new THREE.MeshPhongMaterial({
+                        color: color,
+                        emissive: emissiveColor,
+                        emissiveIntensity: 0.2,
+                        transparent: true,
+                        opacity: 0.9
+                    });
+                    
+                    const carrot = new THREE.Mesh(carrotGeometry, carrotMaterial);
+                    carrot.rotation.x = Math.PI;
+                    vegetableGroup.add(carrot);
+                    
+                    // Carrot top (leafy greens)
+                    for (let i = 0; i < 5; i++) {
+                        const leafGeometry = new THREE.ConeGeometry(2, 15, 4);
+                        const leafMaterial = new THREE.MeshPhongMaterial({
+                            color: 0x228b22,
+                            emissive: 0x006400,
+                            emissiveIntensity: 0.3
+                        });
+                        
+                        const leaf = new THREE.Mesh(leafGeometry, leafMaterial);
+                        leaf.position.set(
+                            (Math.random() - 0.5) * 8,
+                            12 + Math.random() * 5,
+                            (Math.random() - 0.5) * 8
+                        );
+                        leaf.rotation.z = (Math.random() - 0.5) * 0.5;
+                        vegetableGroup.add(leaf);
+                    }
+                    break;
+                    
+                case 'broccoli':
+                    // Broccoli stem
+                    const stemGeometry = new THREE.CylinderGeometry(3, 4, 15, 8);
+                    const stemMaterial = new THREE.MeshPhongMaterial({
+                        color: 0x90ee90,
+                        emissive: 0x32cd32,
+                        emissiveIntensity: 0.2
+                    });
+                    
+                    const stem = new THREE.Mesh(stemGeometry, stemMaterial);
+                    stem.position.y = -7;
+                    vegetableGroup.add(stem);
+                    
+                    // Broccoli florets (clustered spheres)
+                    for (let i = 0; i < 20; i++) {
+                        const floretGeometry = new THREE.SphereGeometry(2 + Math.random() * 2, 8, 8);
+                        const floretMaterial = new THREE.MeshPhongMaterial({
+                            color: color,
+                            emissive: emissiveColor,
+                            emissiveIntensity: 0.3
+                        });
+                        
+                        const floret = new THREE.Mesh(floretGeometry, floretMaterial);
+                        const angle = Math.random() * Math.PI * 2;
+                        const radius = Math.random() * 8;
+                        floret.position.set(
+                            Math.cos(angle) * radius,
+                            Math.random() * 8,
+                            Math.sin(angle) * radius
+                        );
+                        vegetableGroup.add(floret);
+                    }
+                    break;
+                    
+                case 'pumpkin':
+                    // Main pumpkin body (flattened sphere)
+                    const pumpkinGeometry = new THREE.SphereGeometry(12, 16, 12);
+                    pumpkinGeometry.scale(1, 0.7, 1);
+                    
+                    const pumpkinMaterial = new THREE.MeshPhongMaterial({
+                        color: color,
+                        emissive: emissiveColor,
+                        emissiveIntensity: 0.2,
+                        transparent: true,
+                        opacity: 0.9
+                    });
+                    
+                    const pumpkin = new THREE.Mesh(pumpkinGeometry, pumpkinMaterial);
+                    vegetableGroup.add(pumpkin);
+                    
+                    // Pumpkin stem
+                    const pumpkinStemGeometry = new THREE.CylinderGeometry(1, 2, 6, 6);
+                    const pumpkinStemMaterial = new THREE.MeshPhongMaterial({
+                        color: 0x8b4513,
+                        emissive: 0x654321,
+                        emissiveIntensity: 0.2
+                    });
+                    
+                    const pumpkinStem = new THREE.Mesh(pumpkinStemGeometry, pumpkinStemMaterial);
+                    pumpkinStem.position.y = 11;
+                    vegetableGroup.add(pumpkinStem);
+                    break;
+                    
+                case 'corn':
+                    // Corn cob
+                    const cornGeometry = new THREE.CylinderGeometry(4, 4, 20, 12);
+                    const cornMaterial = new THREE.MeshPhongMaterial({
+                        color: color,
+                        emissive: emissiveColor,
+                        emissiveIntensity: 0.2
+                    });
+                    
+                    const corn = new THREE.Mesh(cornGeometry, cornMaterial);
+                    vegetableGroup.add(corn);
+                    
+                    // Corn kernels (small spheres)
+                    for (let i = 0; i < 100; i++) {
+                        const kernelGeometry = new THREE.SphereGeometry(0.3, 6, 6);
+                        const kernelMaterial = new THREE.MeshPhongMaterial({
+                            color: 0xffd700,
+                            emissive: 0xffa500,
+                            emissiveIntensity: 0.4
+                        });
+                        
+                        const kernel = new THREE.Mesh(kernelGeometry, kernelMaterial);
+                        const angle = (i % 12) * (Math.PI * 2 / 12);
+                        const height = Math.floor(i / 12) * 2 - 8;
+                        
+                        kernel.position.set(
+                            Math.cos(angle) * 4.2,
+                            height,
+                            Math.sin(angle) * 4.2
+                        );
+                        vegetableGroup.add(kernel);
+                    }
+                    break;
+                    
+                case 'cabbage':
+                    // Layered cabbage leaves
+                    for (let layer = 0; layer < 8; layer++) {
+                        const leafGeometry = new THREE.SphereGeometry(8 - layer * 0.5, 12, 8);
+                        const leafMaterial = new THREE.MeshPhongMaterial({
+                            color: color,
+                            emissive: emissiveColor,
+                            emissiveIntensity: 0.1 + layer * 0.02,
+                            transparent: true,
+                            opacity: 0.7
+                        });
+                        
+                        const leaf = new THREE.Mesh(leafGeometry, leafMaterial);
+                        leaf.scale.y = 0.3;
+                        leaf.position.y = layer * 0.5;
+                        vegetableGroup.add(leaf);
+                    }
+                    break;
+                    
+                case 'tomato':
+                    // Main tomato body
+                    const tomatoGeometry = new THREE.SphereGeometry(10, 12, 12);
+                    const tomatoMaterial = new THREE.MeshPhongMaterial({
+                        color: color,
+                        emissive: emissiveColor,
+                        emissiveIntensity: 0.2,
+                        transparent: true,
+                        opacity: 0.9
+                    });
+                    
+                    const tomato = new THREE.Mesh(tomatoGeometry, tomatoMaterial);
+                    vegetableGroup.add(tomato);
+                    
+                    // Tomato top (star shape)
+                    for (let i = 0; i < 6; i++) {
+                        const leafletGeometry = new THREE.ConeGeometry(1, 4, 3);
+                        const leafletMaterial = new THREE.MeshPhongMaterial({
+                            color: 0x228b22,
+                            emissive: 0x006400,
+                            emissiveIntensity: 0.3
+                        });
+                        
+                        const leaflet = new THREE.Mesh(leafletGeometry, leafletMaterial);
+                        const angle = (i / 6) * Math.PI * 2;
+                        leaflet.position.set(
+                            Math.cos(angle) * 3,
+                            10,
+                            Math.sin(angle) * 3
+                        );
+                        leaflet.rotation.z = Math.PI / 6;
+                        vegetableGroup.add(leaflet);
+                    }
+                    break;
+                    
+                case 'eggplant':
+                    // Eggplant body (elongated sphere)
+                    const eggplantGeometry = new THREE.SphereGeometry(6, 12, 16);
+                    eggplantGeometry.scale(1, 2, 1);
+                    
+                    const eggplantMaterial = new THREE.MeshPhongMaterial({
+                        color: color,
+                        emissive: emissiveColor,
+                        emissiveIntensity: 0.2,
+                        transparent: true,
+                        opacity: 0.9
+                    });
+                    
+                    const eggplant = new THREE.Mesh(eggplantGeometry, eggplantMaterial);
+                    vegetableGroup.add(eggplant);
+                    
+                    // Eggplant cap
+                    const capGeometry = new THREE.CylinderGeometry(4, 6, 3, 8);
+                    const capMaterial = new THREE.MeshPhongMaterial({
+                        color: 0x228b22,
+                        emissive: 0x006400,
+                        emissiveIntensity: 0.2
+                    });
+                    
+                    const cap = new THREE.Mesh(capGeometry, capMaterial);
+                    cap.position.y = 11;
+                    vegetableGroup.add(cap);
+                    break;
+                    
+                case 'pepper':
+                    // Bell pepper body
+                    const pepperGeometry = new THREE.SphereGeometry(8, 8, 12);
+                    pepperGeometry.scale(1, 1.2, 1);
+                    
+                    const pepperMaterial = new THREE.MeshPhongMaterial({
+                        color: color,
+                        emissive: emissiveColor,
+                        emissiveIntensity: 0.2,
+                        transparent: true,
+                        opacity: 0.9
+                    });
+                    
+                    const pepper = new THREE.Mesh(pepperGeometry, pepperMaterial);
+                    vegetableGroup.add(pepper);
+                    
+                    // Pepper stem
+                    const pepperStemGeometry = new THREE.CylinderGeometry(1, 1.5, 4, 6);
+                    const pepperStemMaterial = new THREE.MeshPhongMaterial({
+                        color: 0x228b22,
+                        emissive: 0x006400,
+                        emissiveIntensity: 0.2
+                    });
+                    
+                    const pepperStem = new THREE.Mesh(pepperStemGeometry, pepperStemMaterial);
+                    pepperStem.position.y = 11;
+                    vegetableGroup.add(pepperStem);
+                    break;
+                    
+                case 'potato':
+                    // Main potato body (irregular sphere)
+                    const potatoGeometry = new THREE.SphereGeometry(10, 12, 8);
+                    
+                    // Add some irregularity to make it look more potato-like
+                    const positions = potatoGeometry.attributes.position;
+                    for (let i = 0; i < positions.count; i++) {
+                        const vector = new THREE.Vector3();
+                        vector.fromBufferAttribute(positions, i);
+                        
+                        // Add some random bumps and dents
+                        const noise = (Math.random() - 0.5) * 2;
+                        vector.multiplyScalar(1 + noise * 0.3);
+                        
+                        positions.setXYZ(i, vector.x, vector.y, vector.z);
+                    }
+                    positions.needsUpdate = true;
+                    potatoGeometry.computeVertexNormals();
+                    
+                    const potatoMaterial = new THREE.MeshPhongMaterial({
+                        color: color,
+                        emissive: emissiveColor,
+                        emissiveIntensity: 0.2,
+                        transparent: true,
+                        opacity: 0.9,
+                        roughness: 0.8
+                    });
+                    
+                    const potato = new THREE.Mesh(potatoGeometry, potatoMaterial);
+                    vegetableGroup.add(potato);
+                    
+                    // Add potato eyes (small dark spots)
+                    for (let i = 0; i < 5; i++) {
+                        const eyeGeometry = new THREE.SphereGeometry(0.5, 6, 6);
+                        const eyeMaterial = new THREE.MeshPhongMaterial({
+                            color: 0x4b0000,
+                            emissive: 0x2b0000,
+                            emissiveIntensity: 0.3
+                        });
+                        
+                        const eye = new THREE.Mesh(eyeGeometry, eyeMaterial);
+                        
+                        // Random position on potato surface
+                        const angle1 = Math.random() * Math.PI * 2;
+                        const angle2 = Math.random() * Math.PI;
+                        const radius = 10.5;
+                        
+                        eye.position.set(
+                            Math.sin(angle2) * Math.cos(angle1) * radius,
+                            Math.cos(angle2) * radius,
+                            Math.sin(angle2) * Math.sin(angle1) * radius
+                        );
+                        
+                        vegetableGroup.add(eye);
+                    }
+                    break;
+            }
+            
+            return vegetableGroup;
+        }
+        
+        // Create race course with rings
+        function createRaceCourse() {
+            try {
+                const ringCount = 16;  // More rings for a better circular experience
+                const raceRadius = 300; // Distance from center
+                const racePath = [];
+                
+                // Create a perfect circle of rings around the cosmic center
+                for (let i = 0; i < ringCount; i++) {
+                    const angle = (i / ringCount) * Math.PI * 2; // Full circle
+                    
+                    // Calculate position on circle
+                    const x = Math.cos(angle) * raceRadius;
+                    const z = Math.sin(angle) * raceRadius;
+                    
+                    // Add some vertical variation for interest
+                    const y = Math.sin(angle * 3) * 30; // Gentle up/down waves
+                    
+                    racePath.push({ x, y, z });
+                }
+                
+                console.log('Creating circular race course with', racePath.length, 'rings');
+                
+                for (let i = 0; i < racePath.length; i++) {
+                    const ring = createRaceRing(i, racePath[i]);
+                    if (ring) {
+                        // Orient ring to face the next ring (racing direction)
+                        const nextIndex = (i + 1) % racePath.length;
+                        const nextPos = racePath[nextIndex];
+                        const currentPos = racePath[i];
+                        
+                        // Calculate direction to next ring
+                        const direction = new THREE.Vector3(
+                            nextPos.x - currentPos.x,
+                            nextPos.y - currentPos.y,
+                            nextPos.z - currentPos.z
+                        ).normalize();
+                        
+                        // Make ring face the racing direction
+                        ring.lookAt(
+                            ring.position.x + direction.x,
+                            ring.position.y + direction.y,
+                            ring.position.z + direction.z
+                        );
+                        
+                        raceRings.push(ring);
+                        scene.add(ring);
+                        objects.push(ring);
+                    }
+                }
+                
+                console.log('Circular race course created successfully with', raceRings.length, 'rings');
+            } catch (error) {
+                console.error('Error creating race course:', error);
+            }
+        }
+        
+        // Create individual race ring
+        function createRaceRing(index, position) {
+            try {
+                const ringGroup = new THREE.Group();
+                
+                // Main ring (torus)
+                const ringGeometry = new THREE.TorusGeometry(25, 3, 16, 100);
+                const ringMaterial = new THREE.MeshPhongMaterial({
+                    color: index === 0 ? 0x00ff00 : 0x00ffff,
+                    emissive: index === 0 ? 0x004400 : 0x004444,
+                    emissiveIntensity: 0.5,
+                    transparent: true,
+                    opacity: 0.8
+                });
+                
+                const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+                ringGroup.add(ring);
+                
+                // Ring number display (using simple box as TextGeometry needs font loader)
+                const numberGeometry = new THREE.BoxGeometry(3, 3, 1);
+                const numberMaterial = new THREE.MeshPhongMaterial({
+                    color: 0xffffff,
+                    emissive: 0xffffff,
+                    emissiveIntensity: 0.3
+                });
+                
+                const number = new THREE.Mesh(numberGeometry, numberMaterial);
+                number.position.y = 30;
+                ringGroup.add(number);
+                
+                // Checkpoint beam effect
+                const beamGeometry = new THREE.CylinderGeometry(0.5, 0.5, 100, 8);
+                const beamMaterial = new THREE.MeshPhongMaterial({
+                    color: index === 0 ? 0x00ff00 : 0x00ffff,
+                    emissive: index === 0 ? 0x00ff00 : 0x00ffff,
+                    emissiveIntensity: 0.3,
+                    transparent: true,
+                    opacity: 0.3
+                });
+                
+                const beam = new THREE.Mesh(beamGeometry, beamMaterial);
+                beam.position.y = 0;
+                ringGroup.add(beam);
+                
+                // Position ring
+                ringGroup.position.copy(position);
+                
+                // Ring userData
+                ringGroup.userData = {
+                    type: 'raceRing',
+                    ringIndex: index,
+                    passed: false,
+                    isActive: index === 0, // First ring is active
+                    originalY: position.y
+                };
+                
+                return ringGroup;
+            } catch (error) {
+                console.error('Error creating race ring', index, ':', error);
+                return null;
+            }
+        }
+        
+        // Check if player passes through ring
+        function checkRingCollision() {
+            if (!flightModeActive || !raceActive) return;
+            
+            const playerPosition = camera.position;
+            const activeRing = raceRings[currentRing];
+            
+            if (activeRing && !activeRing.userData.passed) {
+                const distance = playerPosition.distanceTo(activeRing.position);
+                
+                if (distance < 25) { // Ring radius
+                    // Start timer on first ring
+                    if (!raceStarted && currentRing === 0) {
+                        raceStarted = true;
+                        raceStartTime = Date.now();
+                        console.log('🏁 Race timer started!');
+                    }
+                    
+                    // Player passed through ring!
+                    activeRing.userData.passed = true;
+                    activeRing.userData.isActive = false;
+                    
+                    // Visual feedback - turn current ring green
+                    activeRing.children[0].material.color.setHex(0x00ff00);
+                    activeRing.children[0].material.emissiveIntensity = 0.6;
+                    activeRing.children[2].material.emissiveIntensity = 0.1; // Dim the beam
+                    
+                    // Particle effect
+                    createParticles(activeRing.position, new THREE.Color(0x00ff00), 200);
+                    
+                    // Record checkpoint time
+                    if (raceStarted) {
+                        const currentTime = Date.now() - raceStartTime;
+                        checkpointTimes.push(currentTime);
+                    }
+                    
+                    currentRing++;
+                    
+                    // Check if lap completed (back to start)
+                    if (currentRing >= raceRings.length) {
+                        // Lap completed!
+                        completeRace();
+                    } else {
+                        // Light up next ring
+                        lightUpNextRing();
+                    }
+                }
+            }
+        }
+        
+        // Light up the next ring in sequence
+        function lightUpNextRing() {
+            // Dim all rings first
+            raceRings.forEach(ring => {
+                ring.children[0].material.color.setHex(0x00ffff); // Cyan
+                ring.children[0].material.emissiveIntensity = 0.3;
+                ring.children[2].material.emissiveIntensity = 0.2; // Dim beam
+                ring.userData.isActive = false;
+            });
+            
+            // Light up the next target ring
+            if (currentRing < raceRings.length) {
+                const nextRing = raceRings[currentRing];
+                nextRing.userData.isActive = true;
+                nextRing.children[0].material.color.setHex(0xffff00); // Bright yellow for next target
+                nextRing.children[0].material.emissiveIntensity = 1.0;
+                nextRing.children[2].material.emissiveIntensity = 0.5; // Bright beam
+                
+                console.log(`🎯 Next target: Ring ${currentRing}`);
+            }
+        }
+        
+        // Start race
+        function startRace() {
+            if (!flightModeActive) {
+                alert('Enter flight mode first to start the race!');
+                return;
+            }
+            
+            raceActive = true;
+            raceStarted = false; // Timer will start when first ring is entered
+            currentRing = 0;
+            checkpointTimes = [];
+            
+            // Reset all rings to starting state
+            raceRings.forEach((ring, index) => {
+                ring.userData.passed = false;
+                ring.userData.isActive = false;
+                ring.children[0].material.color.setHex(0x00ffff); // All cyan initially
+                ring.children[0].material.emissiveIntensity = 0.3;
+                ring.children[2].material.emissiveIntensity = 0.2;
+            });
+            
+            // Light up only the first ring as the starting target
+            if (raceRings.length > 0) {
+                const firstRing = raceRings[0];
+                firstRing.userData.isActive = true;
+                firstRing.children[0].material.color.setHex(0xffff00); // Bright yellow start
+                firstRing.children[0].material.emissiveIntensity = 1.0;
+                firstRing.children[2].material.emissiveIntensity = 0.5;
+            }
+            
+            // Position player at start (slightly inside the circle)
+            camera.position.set(0, 0, 250);
+            velocity.set(0, 0, 0);
+            
+            console.log('🏁 Race ready! Fly through the YELLOW ring to start your lap timer!');
+        }
+        
+        // Complete race lap
+        function completeRace() {
+            raceActive = false;
+            hideTimer();
+            const totalTime = Date.now() - raceStartTime;
+            const minutes = Math.floor(totalTime / 60000);
+            const seconds = ((totalTime % 60000) / 1000).toFixed(2);
+            
+            // Check for new best time
+            if (!bestTime || totalTime < bestTime) {
+                bestTime = totalTime;
+                localStorage.setItem('bestRaceTime', bestTime);
+                alert(`🏆 NEW BEST LAP TIME! ${minutes}:${seconds.padStart(5, '0')}`);
+                console.log(`🏆 NEW BEST TIME! ${minutes}:${seconds}`);
+            } else {
+                alert(`🏁 Lap completed! Time: ${minutes}:${seconds.padStart(5, '0')}`);
+                console.log(`Race completed in ${minutes}:${seconds}`);
+                const bestMinutes = Math.floor(bestTime / 60000);
+                const bestSeconds = ((bestTime % 60000) / 1000).toFixed(2);
+                console.log(`Best time: ${bestMinutes}:${bestSeconds}`);
+            }
+            
+            // Update race button
+            document.getElementById('startRace').style.background = 'rgba(255,165,0,0.3)';
+            document.getElementById('startRace').textContent = '🏁 Start Race';
+            
+            // Celebration effect - victory lap fireworks!
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createParticles(camera.position, new THREE.Color().setHSL(Math.random(), 1, 0.5), 300);
+                    
+                    // Also create particles at random ring positions
+                    if (raceRings.length > 0) {
+                        const randomRing = raceRings[Math.floor(Math.random() * raceRings.length)];
+                        createParticles(randomRing.position, new THREE.Color().setHSL(Math.random(), 1, 0.5), 200);
+                    }
+                }, i * 150);
+            }
+        }
+        
+        // Create dimensional gateways (torus portals)
+        function createDimensionalGateways() {
+            const gatewayCount = 3;
+            
+            for (let i = 0; i < gatewayCount; i++) {
+                const angle = (i / gatewayCount) * Math.PI * 2;
+                const distance = 200;
+                
+                const x = Math.cos(angle) * distance;
+                const y = 0;
+                const z = Math.sin(angle) * distance;
+                
+                createDimensionalGateway(x, y, z);
+            }
+        }
+        
+        // Create a dimensional gateway
+        function createDimensionalGateway(x, y, z) {
+            const gatewayGroup = new THREE.Group();
+            
+            // Main portal ring
+            const torusGeometry = new THREE.TorusGeometry(20, 3, 16, 100);
+            const torusMaterial = new THREE.MeshPhongMaterial({
+                color: 0xff00ff,
+                emissive: 0xff00ff,
+                emissiveIntensity: 0.5,
+                transparent: true,
+                opacity: 0.7,
+                wireframe: true
+            });
+            
+            const torus = new THREE.Mesh(torusGeometry, torusMaterial);
+            gatewayGroup.add(torus);
+            
+            // Create energy field inside portal
+            const diskGeometry = new THREE.CircleGeometry(20, 32);
+            const diskMaterial = new THREE.MeshPhongMaterial({
+                color: 0x000000,
+                emissive: 0x9900ff,
+                emissiveIntensity: 0.3,
+                transparent: true,
+                opacity: 0.5,
+                side: THREE.DoubleSide
+            });
+            
+            const disk = new THREE.Mesh(diskGeometry, diskMaterial);
+            gatewayGroup.add(disk);
+            
+            // Add particle system for portal energy
+            const particleCount = 1000;
+            const particleGeometry = new THREE.BufferGeometry();
+            const particlePositions = [];
+            
+            for (let i = 0; i < particleCount; i++) {
+                const radius = Math.random() * 20;
+                const angle = Math.random() * Math.PI * 2;
+                
+                const px = Math.cos(angle) * radius;
+                const py = Math.sin(angle) * radius;
+                const pz = (Math.random() - 0.5) * 2;
+                
+                particlePositions.push(px, py, pz);
+            }
+            
+            particleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(particlePositions, 3));
+            
+            const particleMaterial = new THREE.PointsMaterial({
+                color: 0x00ffff,
+                size: 0.5,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+            
+            const portalParticles = new THREE.Points(particleGeometry, particleMaterial);
+            gatewayGroup.add(portalParticles);
+            
+            // Position the gateway
+            gatewayGroup.position.set(x, y, z);
+            gatewayGroup.lookAt(0, 0, 0);
+            
+            scene.add(gatewayGroup);
+            objects.push(gatewayGroup);
+        }
+        
+        // Create particles effect
+        function createParticles(position, color, count) {
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesMaterial = new THREE.PointsMaterial({
+                color: color,
+                size: 0.5,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+            
+            const particlePositions = [];
+            const particleVelocities = [];
+            
+            for (let i = 0; i < count; i++) {
+                // Initial position near the given position with slight random offset
+                particlePositions.push(
+                    position.x + (Math.random() - 0.5) * 2,
+                    position.y + (Math.random() - 0.5) * 2,
+                    position.z + (Math.random() - 0.5) * 2
+                );
+                
+                // Random velocity for each particle
+                particleVelocities.push(
+                    (Math.random() - 0.5) * 0.5,
+                    (Math.random() - 0.5) * 0.5,
+                    (Math.random() - 0.5) * 0.5
+                );
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(particlePositions, 3));
+            
+            const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+            particles.userData = {
+                velocities: particleVelocities,
+                lifetime: 0,
+                maxLifetime: 100
+            };
+            
+            scene.add(particles);
+            
+            // Return particles so they can be animated
+            return particles;
+        }
+        
+        // Create energy wave effect
+        function createEnergyWave(position, color, radius) {
+            const waveGeometry = new THREE.RingGeometry(0.1, 0.5, 32);
+            const waveMaterial = new THREE.MeshBasicMaterial({
+                color: color,
+                transparent: true,
+                opacity: 0.8,
+                side: THREE.DoubleSide
+            });
+            
+            const wave = new THREE.Mesh(waveGeometry, waveMaterial);
+            wave.position.copy(position);
+            wave.userData = {
+                initialRadius: 0.5,
+                maxRadius: radius,
+                expansionRate: 0.5
+            };
+            
+            scene.add(wave);
+            return wave;
+        }
+        
+        // Handle clicks on interactive objects
+        function handleObjectClick(object) {
+            // Look for the parent group if needed
+            let targetObject = object;
+            while (targetObject.parent && !targetObject.userData.type) {
+                targetObject = targetObject.parent;
+            }
+            
+            if (!targetObject.userData) return;
+            
+            switch (targetObject.userData.type) {
+                case 'centralMandala':
+                    // Release energy waves from the mandala
+                    const waveCount = 3;
+                    for (let i = 0; i < waveCount; i++) {
+                        setTimeout(() => {
+                            const wave = createEnergyWave(
+                                new THREE.Vector3(0, 0, 0),
+                                new THREE.Color(0xff00ff),
+                                100
+                            );
+                            
+                            // Animate the wave
+                            const expandWave = () => {
+                                wave.userData.initialRadius += wave.userData.expansionRate;
+                                wave.scale.set(
+                                    wave.userData.initialRadius,
+                                    wave.userData.initialRadius,
+                                    wave.userData.initialRadius
+                                );
+                                
+                                wave.material.opacity = 1 - (wave.userData.initialRadius / wave.userData.maxRadius);
+                                
+                                if (wave.userData.initialRadius < wave.userData.maxRadius) {
+                                    requestAnimationFrame(expandWave);
+                                } else {
+                                    scene.remove(wave);
+                                }
+                            };
+                            
+                            expandWave();
+                        }, i * 300);
+                    }
+                    
+                    // Also create particles
+                    createParticles(new THREE.Vector3(0, 0, 0), new THREE.Color(0xff00ff), 200);
+                    break;
+                    
+                case 'fractal':
+                    // Change fractal iteration or properties
+                    targetObject.userData.iteration = (targetObject.userData.iteration + 1) % 3;
+                    
+                    // Apply visual change based on fractal type
+                    switch (targetObject.userData.fractalType) {
+                        case 'sierpinski':
+                            // Change color scheme
+                            targetObject.traverse(child => {
+                                if (child.isMesh) {
+                                    const colors = [0xff00ff, 0x00ffff, 0xffff00];
+                                    child.material.color.setHex(colors[targetObject.userData.iteration]);
+                                    child.material.emissive.setHex(colors[targetObject.userData.iteration]);
+                                }
+                            });
+                            break;
+                            
+                        case 'menger':
+                            // Change from wireframe to solid and back
+                            targetObject.traverse(child => {
+                                if (child.isMesh) {
+                                    child.material.wireframe = !child.material.wireframe;
+                                }
+                            });
+                            break;
+                            
+                        case 'julia':
+                            // Change pattern by rotating
+                            targetObject.rotation.x += Math.PI / 2;
+                            targetObject.rotation.z += Math.PI / 4;
+                            break;
+                    }
+                    
+                    // Create particles effect
+                    createParticles(targetObject.position, new THREE.Color(0xffff00), 100);
+                    break;
+                    
+                case 'geometricPattern':
+                    // Activate pattern
+                    targetObject.userData.activated = !targetObject.userData.activated;
+                    
+                    if (targetObject.userData.activated) {
+                        // Make it glow
+                        targetObject.traverse(child => {
+                            if (child.material) {
+                                child.material.emissiveIntensity = 0.8;
+                                child.material.opacity = 1.0;
+                            }
+                        });
+                        
+                        // Create particles
+                        createParticles(targetObject.position, new THREE.Color(0xffffff), 50);
+                        
+                        // Make it pulse
+                        const pulseAnimation = () => {
+                            let time = 0;
+                            
+                            const animate = () => {
+                                time += 0.05;
+                                const scale = 1 + Math.sin(time) * 0.2;
+                                targetObject.scale.set(scale, scale, scale);
+                                
+                                if (time < Math.PI * 2) {
+                                    targetObject.userData.pulseAnimationId = requestAnimationFrame(animate);
+                                } else {
+                                    targetObject.scale.set(1, 1, 1);
+                                }
+                            };
+                            
+                            animate();
+                        };
+                        
+                        pulseAnimation();
+                    } else {
+                        // Return to original state
+                        targetObject.traverse(child => {
+                            if (child.material) {
+                                child.material.emissiveIntensity = 0.2;
+                                child.material.opacity = 0.7;
+                            }
+                        });
+                        
+                        // Cancel any ongoing pulse animation
+                        if (targetObject.userData.pulseAnimationId) {
+                            cancelAnimationFrame(targetObject.userData.pulseAnimationId);
+                            targetObject.scale.set(1, 1, 1);
+                        }
+                    }
+                    break;
+                    
+                case 'vegetable':
+                    // Vegetable interactions - make them glow and spin faster
+                    targetObject.userData.activated = !targetObject.userData.activated;
+                    
+                    if (targetObject.userData.activated) {
+                        // Speed up rotation
+                        targetObject.userData.rotationSpeed.x *= 3;
+                        targetObject.userData.rotationSpeed.y *= 3;
+                        targetObject.userData.rotationSpeed.z *= 3;
+                        
+                        // Make it glow
+                        targetObject.traverse(child => {
+                            if (child.material) {
+                                child.material.emissiveIntensity = 0.8;
+                            }
+                        });
+                        
+                        // Create vegetable-themed particles
+                        const colors = [0xff6600, 0x228b22, 0xff8c00, 0xffd700, 0x90ee90, 0xff6347, 0x8a2be2, 0xff1493];
+                        const randomColor = new THREE.Color(colors[Math.floor(Math.random() * colors.length)]);
+                        createParticles(targetObject.position, randomColor, 150);
+                        
+                    } else {
+                        // Reset rotation speed
+                        targetObject.userData.rotationSpeed.x /= 3;
+                        targetObject.userData.rotationSpeed.y /= 3;
+                        targetObject.userData.rotationSpeed.z /= 3;
+                        
+                        // Reset glow
+                        targetObject.traverse(child => {
+                            if (child.material) {
+                                child.material.emissiveIntensity = 0.2;
+                            }
+                        });
+                    }
+                    break;
+                    
+                default:
+                    break;
+            }
+        }
+        
+        // Update particle effects
+        function updateParticles() {
+            scene.children.forEach(child => {
+                if (child instanceof THREE.Points && child.userData && child.userData.velocities) {
+                    child.userData.lifetime++;
+                    
+                    if (child.userData.lifetime >= child.userData.maxLifetime) {
+                        scene.remove(child);
+                        return;
+                    }
+                    
+                    // Update particle positions based on velocities
+                    const positions = child.geometry.attributes.position.array;
+                    const velocities = child.userData.velocities;
+                    
+                    for (let i = 0; i < positions.length; i += 3) {
+                        positions[i] += velocities[Math.floor(i / 3) * 3];
+                        positions[i + 1] += velocities[Math.floor(i / 3) * 3 + 1];
+                        positions[i + 2] += velocities[Math.floor(i / 3) * 3 + 2];
+                    }
+                    
+                    child.geometry.attributes.position.needsUpdate = true;
+                    
+                    // Fade out over lifetime
+                    child.material.opacity = 1 - (child.userData.lifetime / child.userData.maxLifetime);
+                }
+            });
+        }
+        
+        // Update the scene based on scroll position
+        function updateSceneOnScroll() {
+            const scroll = Math.min(window.scrollY / 500, 1); // Normalize scroll value
+            
+            if (scroll < 0.3) {
+                // Initial state - distant view of the cosmic scene
+                const angle = animationTime * 0.02;
+                const radius = 120 + Math.sin(animationTime * 0.05) * 10;
+                
+                camera.position.x = Math.sin(angle) * radius;
+                camera.position.y = 20 + Math.cos(animationTime * 0.03) * 10;
+                camera.position.z = Math.cos(angle) * radius;
+                camera.lookAt(0, 0, 0);
+            } else if (scroll < 0.7) {
+                // Transitioning toward the center
+                const t = (scroll - 0.3) / 0.4;
+                const angle = animationTime * 0.01;
+                const radius = 120 - t * 80;
+                
+                camera.position.x = Math.sin(angle) * radius;
+                camera.position.y = (20 + Math.cos(animationTime * 0.03) * 10) * (1 - t);
+                camera.position.z = Math.cos(angle) * radius;
+                camera.lookAt(0, 0, 0);
+                
+                // Make geometric patterns more visible as we approach
+                geometricPatterns.forEach(pattern => {
+                    if (!pattern.userData.activated) {
+                        pattern.traverse(child => {
+                            if (child.material) {
+                                child.material.opacity = 0.3 + t * 0.4;
+                            }
+                        });
+                    }
+                });
+            } else {
+                // Final state - inside the central mandala
+                const t = Math.min((scroll - 0.7) / 0.3, 1);
+                const angle = animationTime * 0.01;
+                
+                camera.position.x = Math.sin(angle) * 40;
+                camera.position.y = Math.sin(animationTime * 0.02) * 5;
+                camera.position.z = Math.cos(angle) * 40;
+                camera.lookAt(0, 0, 0);
+            }
+            
+            // Update mandala rotation
+            if (centralMandala) {
+                centralMandala.rotation.x = animationTime * 0.01;
+                centralMandala.rotation.y = animationTime * 0.02;
+                centralMandala.rotation.z = animationTime * 0.005;
+                
+                // Make inner layers rotate at different speeds
+                centralMandala.children.forEach((child, index) => {
+                    if (index < centralMandala.children.length - 1) { // Skip the central sphere
+                        child.rotation.z = animationTime * (0.01 + index * 0.005);
+                    }
+                });
+            }
+            
+            // Update geometric patterns
+            geometricPatterns.forEach((pattern, index) => {
+                pattern.rotation.y = animationTime * 0.01;
+                pattern.rotation.z = Math.sin(animationTime * 0.01) * 0.1;
+                
+                // Make activated patterns pulse
+                if (pattern.userData.activated) {
+                    const pulseIntensity = (Math.sin(animationTime * 0.05) + 1) * 0.5;
+                    
+                    pattern.traverse(child => {
+                        if (child.material && child.material.emissive) {
+                            child.material.emissiveIntensity = 0.3 + pulseIntensity * 0.7;
+                        }
+                    });
+                }
+            });
+            
+            // Update fractals
+            fractals.forEach(fractal => {
+                fractal.rotation.y = animationTime * 0.01;
+            });
+            
+            // Update vegetables
+            objects.forEach(obj => {
+                if (obj.userData && obj.userData.type === 'vegetable') {
+                    // Rotate vegetables slowly
+                    obj.rotation.x += obj.userData.rotationSpeed.x;
+                    obj.rotation.y += obj.userData.rotationSpeed.y;
+                    obj.rotation.z += obj.userData.rotationSpeed.z;
+                    
+                    // Bob up and down gently
+                    obj.position.y = obj.userData.initialY + Math.sin(animationTime * obj.userData.bobSpeed + obj.userData.bobOffset) * 10;
+                }
+            });
+            
+            // Update star field rotation
+            if (starField) {
+                starField.rotation.y = animationTime * 0.0005;
+            }
+        }
+        
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            animationTime += 0.1;
+            
+            // Update camera based on scroll position
+            updateSceneOnScroll();
+            
+            // Update particle effects
+            updateParticles();
+            
+            // Render the scene
+            renderer.render(scene, camera);
+        }
+        
+        // Initialize the 3D scene when the page loads
+        window.addEventListener('load', init);
+        
+        // Enhanced Control Features
+        let colorModeIndex = 0;
+        let animationSpeed = 1;
+        let particleStormActive = false;
+        
+        // Spacecraft Controls
+        let flightModeActive = false;
+        let autoTourActive = false;
+        let spacecraft = null;
+        let keys = {};
+        let mouseX = 0, mouseY = 0;
+        let targetMouseX = 0, targetMouseY = 0;  // Target rotation values
+        let isMouseLocked = false;
+        
+        // Camera/Spacecraft movement
+        let velocity = new THREE.Vector3();
+        let direction = new THREE.Vector3();
+        let rotation = new THREE.Euler();
+        let moveSpeed = 0.015;  // Even slower for more controlled flight
+        let boostMultiplier = 2.5;  // Reduced boost multiplier
+        
+        // Race Course Variables
+        let raceRings = [];
+        let currentRing = 0;
+        let raceActive = false;
+        let raceStarted = false; // Track if timer has started
+        let raceStartTime = 0;
+        let bestTime = localStorage.getItem('bestRaceTime') || null;
+        let checkpointTimes = [];
+        
+        // Timer display functions
+        function updateTimerDisplay() {
+            const timerElement = document.getElementById('raceTimer');
+            const timeDisplay = document.getElementById('timerDisplay');
+            const ringCounter = document.getElementById('ringCounter');
+            
+            if (!raceActive || !raceStarted) {
+                timerElement.classList.remove('active');
+                return;
+            }
+            
+            // Show timer
+            timerElement.classList.add('active');
+            
+            // Update time display
+            const currentTime = Date.now() - raceStartTime;
+            const minutes = Math.floor(currentTime / 60000);
+            const seconds = ((currentTime % 60000) / 1000).toFixed(2);
+            timeDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.padStart(5, '0')}`;
+            
+            // Update ring counter
+            const ringNumber = (currentRing % raceRings.length) + 1;
+            ringCounter.textContent = `Ring ${ringNumber}/16`;
+        }
+        
+        function hideTimer() {
+            const timerElement = document.getElementById('raceTimer');
+            timerElement.classList.remove('active');
+        }
+        
+        // Color mode cycling
+        const colorModes = [
+            { name: 'Psychedelic', colors: [0xff00ff, 0x00ffff, 0xffff00, 0xff3399, 0x33ff99] },
+            { name: 'Ocean', colors: [0x000080, 0x0080ff, 0x00ffff, 0x40e0d0, 0x87ceeb] },
+            { name: 'Forest', colors: [0x228b22, 0x32cd32, 0x9acd32, 0x90ee90, 0x00ff7f] },
+            { name: 'Sunset', colors: [0xff4500, 0xff6347, 0xffa500, 0xffd700, 0xffff00] },
+            { name: 'Galaxy', colors: [0x4b0082, 0x8a2be2, 0x9370db, 0xba55d3, 0xda70d6] }
+        ];
+        
+        // Keyboard and mouse event handlers for spacecraft
+        document.addEventListener('keydown', function(event) {
+            keys[event.code] = true;
+            
+            if (event.code === 'Space' && flightModeActive) {
+                event.preventDefault();
+                fireEnergyBlast();
+            }
+            
+            // Brake function - X key to stop quickly
+            if (event.code === 'KeyX' && flightModeActive) {
+                velocity.multiplyScalar(0.1);  // Rapid deceleration
+            }
+        });
+        
+        document.addEventListener('keyup', function(event) {
+            keys[event.code] = false;
+        });
+        
+        // Mouse movement no longer needed for flight control (using arrow keys instead)
+        
+        // Quick Flight Button functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Quick Flight Button
+            document.getElementById('quickFlightBtn').addEventListener('click', function() {
+                // Toggle flight mode
+                flightModeActive = !flightModeActive;
+                
+                // Update button appearance and text
+                if (flightModeActive) {
+                    this.textContent = '🚀 Exit Flight';
+                    this.classList.add('active');
+                    
+                    // Enable flight mode
+                    spacecraft.visible = true;
+                    autoTourActive = false;
+                    
+                    // Update main flight button if it exists
+                    const mainFlightBtn = document.getElementById('flightMode');
+                    if (mainFlightBtn) {
+                        mainFlightBtn.textContent = '🚀 Exit Flight';
+                        mainFlightBtn.style.background = 'rgba(0,255,0,0.8)';
+                    }
+                    
+                    // Reset rotation for arrow key control
+                    mouseX = 0;
+                    mouseY = 0;
+                    targetMouseX = 0;
+                    targetMouseY = 0;
+                } else {
+                    this.textContent = '🚀 Quick Flight';
+                    this.classList.remove('active');
+                    
+                    // Disable flight mode
+                    spacecraft.visible = false;
+                    
+                    // Update main flight button if it exists
+                    const mainFlightBtn = document.getElementById('flightMode');
+                    if (mainFlightBtn) {
+                        mainFlightBtn.textContent = '🚀 Flight Mode';
+                        mainFlightBtn.style.background = 'rgba(0,255,0,0.3)';
+                    }
+                    
+                    // Reset velocity and rotation
+                    velocity.set(0, 0, 0);
+                    mouseX = 0;
+                    mouseY = 0;
+                    targetMouseX = 0;
+                    targetMouseY = 0;
+                }
+            });
+        });
+        
+        // Add event listeners for new controls
+        document.addEventListener('DOMContentLoaded', function() {
+            // Color Mode Button
+            document.getElementById('colorMode').addEventListener('click', function() {
+                colorModeIndex = (colorModeIndex + 1) % colorModes.length;
+                const mode = colorModes[colorModeIndex];
+                this.textContent = `🌈 ${mode.name} Mode`;
+                
+                // Apply new colors to all objects
+                applyColorMode(mode.colors);
+            });
+            
+            // Speed Control Button
+            document.getElementById('speedControl').addEventListener('click', function() {
+                animationSpeed = animationSpeed === 1 ? 2 : animationSpeed === 2 ? 0.5 : 1;
+                this.textContent = `⚡ Speed: ${animationSpeed}x`;
+            });
+            
+            // Particle Storm Button
+            document.getElementById('particleStorm').addEventListener('click', function() {
+                particleStormActive = !particleStormActive;
+                this.textContent = particleStormActive ? '✨ Storm ON' : '✨ Particle Storm';
+                this.style.background = particleStormActive ? 'rgba(255,255,0,0.8)' : 'rgba(255,255,0,0.3)';
+                
+                if (particleStormActive) {
+                    startParticleStorm();
+                }
+            });
+            
+            // Reset Scene Button
+            document.getElementById('resetScene').addEventListener('click', function() {
+                // Reset all interactive states
+                geometricPatterns.forEach(pattern => {
+                    pattern.userData.activated = false;
+                    pattern.scale.set(1, 1, 1);
+                    pattern.traverse(child => {
+                        if (child.material) {
+                            child.material.emissiveIntensity = 0.2;
+                            child.material.opacity = 0.7;
+                        }
+                    });
+                });
+                
+                // Reset fractals
+                fractals.forEach(fractal => {
+                    fractal.userData.iteration = 0;
+                });
+                
+                // Reset other controls
+                animationSpeed = 1;
+                particleStormActive = false;
+                colorModeIndex = 0;
+                
+                // Update button texts
+                document.getElementById('speedControl').textContent = '⚡ Speed Control';
+                document.getElementById('particleStorm').textContent = '✨ Particle Storm';
+                document.getElementById('particleStorm').style.background = 'rgba(255,255,0,0.3)';
+                document.getElementById('colorMode').textContent = '🌈 Color Mode';
+                
+                // Apply default colors
+                applyColorMode(colorModes[0].colors);
+            });
+            
+            // Flight Mode Button
+            document.getElementById('flightMode').addEventListener('click', function() {
+                flightModeActive = !flightModeActive;
+                this.textContent = flightModeActive ? '🚀 Exit Flight' : '🚀 Flight Mode';
+                this.style.background = flightModeActive ? 'rgba(0,255,0,0.8)' : 'rgba(0,255,0,0.3)';
+                
+                // Update quick flight button to match
+                const quickFlightBtn = document.getElementById('quickFlightBtn');
+                if (quickFlightBtn) {
+                    quickFlightBtn.textContent = flightModeActive ? '🚀 Exit Flight' : '🚀 Quick Flight';
+                    if (flightModeActive) {
+                        quickFlightBtn.classList.add('active');
+                    } else {
+                        quickFlightBtn.classList.remove('active');
+                    }
+                }
+                
+                if (flightModeActive) {
+                    // Enable flight mode
+                    spacecraft.visible = true;
+                    autoTourActive = false;
+                    document.getElementById('autoMode').textContent = '🎥 Auto Tour';
+                    document.getElementById('autoMode').style.background = 'rgba(128,0,128,0.3)';
+                    
+                    // Reset rotation for arrow key control
+                    mouseX = 0;
+                    mouseY = 0;
+                    targetMouseX = 0;
+                    targetMouseY = 0;
+                } else {
+                    // Disable flight mode
+                    spacecraft.visible = false;
+                    
+                    // Reset velocity and rotation
+                    velocity.set(0, 0, 0);
+                    mouseX = 0;
+                    mouseY = 0;
+                    targetMouseX = 0;
+                    targetMouseY = 0;
+                }
+            });
+            
+            // Auto Tour Button
+            document.getElementById('autoMode').addEventListener('click', function() {
+                autoTourActive = !autoTourActive;
+                this.textContent = autoTourActive ? '🎥 Exit Tour' : '🎥 Auto Tour';
+                this.style.background = autoTourActive ? 'rgba(128,0,128,0.8)' : 'rgba(128,0,128,0.3)';
+                
+                if (autoTourActive) {
+                    flightModeActive = false;
+                    spacecraft.visible = false;
+                    document.getElementById('flightMode').textContent = '🚀 Flight Mode';
+                    document.getElementById('flightMode').style.background = 'rgba(0,255,0,0.3)';
+                    document.exitPointerLock();
+                    isMouseLocked = false;
+                }
+            });
+            
+            // Start Race Button
+            document.getElementById('startRace').addEventListener('click', function() {
+                startRace();
+                this.style.background = 'rgba(255,165,0,0.8)';
+                this.textContent = '🏁 Racing...';
+            });
+            
+            // Stop Race Button
+            document.getElementById('stopRace').addEventListener('click', function() {
+                raceActive = false;
+                raceStarted = false;
+                hideTimer();
+                document.getElementById('startRace').style.background = 'rgba(255,165,0,0.3)';
+                document.getElementById('startRace').textContent = '🏁 Start Race';
+                
+                // Reset all rings to neutral state
+                raceRings.forEach((ring, index) => {
+                    ring.userData.passed = false;
+                    ring.userData.isActive = false;
+                    ring.children[0].material.color.setHex(0x00ffff); // All cyan
+                    ring.children[0].material.emissiveIntensity = 0.3;
+                    ring.children[2].material.emissiveIntensity = 0.2;
+                });
+                
+                currentRing = 0;
+                console.log('🛑 Race stopped and reset');
+            });
+        });
+        
+        // Apply color mode to all objects
+        function applyColorMode(colors) {
+            // Update central mandala
+            if (centralMandala) {
+                centralMandala.children.forEach((child, index) => {
+                    if (child.material && index < colors.length) {
+                        child.material.color.setHex(colors[index]);
+                        child.material.emissive.setHex(colors[index]);
+                    }
+                });
+            }
+            
+            // Update geometric patterns
+            geometricPatterns.forEach((pattern, index) => {
+                const colorIndex = index % colors.length;
+                pattern.traverse(child => {
+                    if (child.material) {
+                        child.material.color.setHex(colors[colorIndex]);
+                        child.material.emissive.setHex(colors[colorIndex]);
+                    }
+                });
+            });
+            
+            // Update fractals
+            fractals.forEach((fractal, index) => {
+                const colorIndex = index % colors.length;
+                fractal.traverse(child => {
+                    if (child.material) {
+                        child.material.color.setHex(colors[colorIndex]);
+                        child.material.emissive.setHex(colors[colorIndex]);
+                    }
+                });
+            });
+        }
+        
+        // Particle storm effect
+        function startParticleStorm() {
+            if (!particleStormActive) return;
+            
+            // Create multiple particle bursts
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    if (particleStormActive) {
+                        const randomPos = new THREE.Vector3(
+                            (Math.random() - 0.5) * 200,
+                            (Math.random() - 0.5) * 100,
+                            (Math.random() - 0.5) * 200
+                        );
+                        
+                        const randomColor = new THREE.Color().setHSL(Math.random(), 1, 0.5);
+                        createParticles(randomPos, randomColor, 300);
+                        
+                        // Create energy wave too
+                        createEnergyWave(randomPos, randomColor, 50);
+                    }
+                }, i * 500);
+            }
+            
+            // Continue the storm
+            if (particleStormActive) {
+                setTimeout(startParticleStorm, 3000);
+            }
+        }
+        
+        // Update spacecraft movement
+        function updateSpacecraftMovement() {
+            if (!flightModeActive) return;
+            
+            const currentSpeed = keys['ShiftLeft'] || keys['ShiftRight'] ? moveSpeed * boostMultiplier : moveSpeed;
+            
+            // Forward/backward movement
+            if (keys['KeyW']) {
+                direction.setFromMatrixColumn(camera.matrix, 0);
+                direction.crossVectors(camera.up, direction);
+                velocity.addScaledVector(direction, currentSpeed);
+            }
+            if (keys['KeyS']) {
+                direction.setFromMatrixColumn(camera.matrix, 0);
+                direction.crossVectors(camera.up, direction);
+                velocity.addScaledVector(direction, -currentSpeed);
+            }
+            
+            // Left/right strafe
+            if (keys['KeyA']) {
+                direction.setFromMatrixColumn(camera.matrix, 0);
+                velocity.addScaledVector(direction, -currentSpeed);
+            }
+            if (keys['KeyD']) {
+                direction.setFromMatrixColumn(camera.matrix, 0);
+                velocity.addScaledVector(direction, currentSpeed);
+            }
+            
+            // Up/down movement
+            if (keys['KeyQ']) {
+                velocity.y += currentSpeed;
+            }
+            if (keys['KeyE']) {
+                velocity.y -= currentSpeed;
+            }
+            
+            // Apply movement with momentum
+            camera.position.add(velocity);
+            
+            // Apply very light drag to maintain momentum longer
+            velocity.multiplyScalar(0.98);  // Changed from 0.9 to 0.98 for much longer momentum
+            
+            // Arrow key camera rotation (smooth)
+            const rotationSpeed = 0.015;  // Slower rotation input
+            if (keys['ArrowLeft']) {
+                targetMouseX -= rotationSpeed;
+            }
+            if (keys['ArrowRight']) {
+                targetMouseX += rotationSpeed;
+            }
+            if (keys['ArrowUp']) {
+                targetMouseY -= rotationSpeed;  // Inverted: Up arrow now looks up
+            }
+            if (keys['ArrowDown']) {
+                targetMouseY += rotationSpeed;  // Inverted: Down arrow now looks down
+            }
+            
+            // Clamp vertical rotation
+            targetMouseY = Math.max(-Math.PI/2, Math.min(Math.PI/2, targetMouseY));
+            
+            // Smooth interpolation towards target rotation
+            const lerpFactor = 0.1;  // Smoothing factor (lower = smoother)
+            mouseX += (targetMouseX - mouseX) * lerpFactor;
+            mouseY += (targetMouseY - mouseY) * lerpFactor;
+            
+            // Update camera rotation
+            camera.rotation.order = 'YXZ';
+            camera.rotation.y = -mouseX;
+            camera.rotation.x = -mouseY;
+            
+            // Update spacecraft position relative to camera
+            spacecraft.position.copy(camera.position);
+            spacecraft.position.add(new THREE.Vector3(0, -2, -5).applyQuaternion(camera.quaternion));
+            spacecraft.rotation.copy(camera.rotation);
+            
+            // Engine glow effect when moving
+            const moving = velocity.length() > 0.01;
+            spacecraft.children[1].material.emissiveIntensity = moving ? 1.0 : 0.3; // Engine glow
+        }
+        
+        // Auto tour movement
+        function updateAutoTour() {
+            if (!autoTourActive) return;
+            
+            const tourTime = animationTime * 0.01;
+            const radius = 100 + Math.sin(tourTime * 0.5) * 50;
+            
+            camera.position.x = Math.sin(tourTime) * radius;
+            camera.position.y = Math.sin(tourTime * 0.7) * 30;
+            camera.position.z = Math.cos(tourTime) * radius;
+            
+            // Look at different objects during tour
+            const lookAtTarget = new THREE.Vector3();
+            if (Math.sin(tourTime * 0.3) > 0) {
+                lookAtTarget.copy(centralMandala.position);
+            } else {
+                const patternIndex = Math.floor(tourTime * 0.1) % geometricPatterns.length;
+                lookAtTarget.copy(geometricPatterns[patternIndex].position);
+            }
+            
+            camera.lookAt(lookAtTarget);
+        }
+        
+        // Fire energy blast
+        function fireEnergyBlast() {
+            const blastDirection = new THREE.Vector3(0, 0, -1);
+            blastDirection.applyQuaternion(camera.quaternion);
+            
+            const blast = createEnergyBlast(camera.position.clone(), blastDirection);
+            scene.add(blast);
+        }
+        
+        // Create energy blast
+        function createEnergyBlast(position, direction) {
+            const blastGroup = new THREE.Group();
+            
+            // Main blast sphere
+            const blastGeometry = new THREE.SphereGeometry(0.5, 16, 16);
+            const blastMaterial = new THREE.MeshPhongMaterial({
+                color: 0x00ffff,
+                emissive: 0x00ffff,
+                emissiveIntensity: 1.0,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const blastSphere = new THREE.Mesh(blastGeometry, blastMaterial);
+            blastGroup.add(blastSphere);
+            
+            // Trail particles
+            const trailGeometry = new THREE.BufferGeometry();
+            const trailPositions = [];
+            for (let i = 0; i < 20; i++) {
+                trailPositions.push(0, 0, 0);
+            }
+            trailGeometry.setAttribute('position', new THREE.Float32BufferAttribute(trailPositions, 3));
+            
+            const trailMaterial = new THREE.PointsMaterial({
+                color: 0x00ffff,
+                size: 0.3,
+                transparent: true,
+                opacity: 0.6
+            });
+            
+            const trail = new THREE.Points(trailGeometry, trailMaterial);
+            blastGroup.add(trail);
+            
+            blastGroup.position.copy(position);
+            blastGroup.userData = {
+                direction: direction.clone(),
+                speed: 2,
+                lifetime: 0,
+                maxLifetime: 100
+            };
+            
+            return blastGroup;
+        }
+        
+        // Update energy blasts
+        function updateEnergyBlasts() {
+            const blastsToRemove = [];
+            
+            scene.children.forEach(child => {
+                if (child.userData && child.userData.direction) {
+                    child.userData.lifetime++;
+                    
+                    if (child.userData.lifetime >= child.userData.maxLifetime) {
+                        blastsToRemove.push(child);
+                        return;
+                    }
+                    
+                    // Move blast
+                    child.position.addScaledVector(child.userData.direction, child.userData.speed);
+                    
+                    // Check collision with objects
+                    const blastPosition = child.position;
+                    objects.forEach(obj => {
+                        const distance = blastPosition.distanceTo(obj.position);
+                        if (distance < 10) {
+                            // Hit an object - create explosion effect
+                            createParticles(obj.position, new THREE.Color(0xffff00), 100);
+                            blastsToRemove.push(child);
+                        }
+                    });
+                }
+            });
+            
+            // Remove expired blasts
+            blastsToRemove.forEach(blast => scene.remove(blast));
+        }
+        
+        // Enhanced animation loop with speed control
+        const originalAnimate = animate;
+        animate = function() {
+            requestAnimationFrame(animate);
+            
+            animationTime += 0.1 * animationSpeed;
+            
+            // Update different camera modes
+            if (flightModeActive) {
+                updateSpacecraftMovement();
+            } else if (autoTourActive) {
+                updateAutoTour();
+            } else {
+                // Original scroll-based camera movement
+                updateSceneOnScroll();
+            }
+            
+            // Update particle effects
+            updateParticles();
+            
+            // Update energy blasts
+            updateEnergyBlasts();
+            
+            // Check race ring collisions
+            checkRingCollision();
+            
+            // Update timer display
+            updateTimerDisplay();
+            
+            // Render the scene
+            renderer.render(scene, camera);
+        };
+    </script>
+</body>
+</html>
